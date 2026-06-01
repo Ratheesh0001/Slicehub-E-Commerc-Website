@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        /* Component Specific Overrides for the Cart */
+        .cart-icon {
+            position: relative;
+            padding: 8px 20px;
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid #ff6b35;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .cart-icon:hover {
+            background: #ff6b35;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .cart-icon .cart-white {
+            color: #ff6b35;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .cart-icon .cart-svg {
+            stroke: #ff6b35;
+            transition: stroke 0.3s ease;
+        }
+
+        /* Changes color to white on hover */
+        .cart-icon:hover .cart-white {
+            color: white;
+        }
+
+        .cart-icon:hover .cart-svg {
+            stroke: white;
+        }
+
+        .cart-badge {
+            background: #ff6b35;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            /* Position badge slightly overlapping the pill */
+            position: absolute;
+            top: -8px;
+            right: -5px;
+        }
+    </style>
+</head>
+<body>
+<th:block th:fragment="siteHeader">
+<nav class="navbar" id="mainNavbar">
+    <div class="nav-container">
+        <a th:href="@{/}" class="logo">🍕 <span>SliceHub</span></a>
+        
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/menu}">Menu</a></li>
+            <li><a th:href="@{/about}">About</a></li>
+            <li><a th:href="@{/contact}">Contact</a></li>
+            
+            <li>
+              <a th:href="@{/cart}" class="cart-btn-pill">
+                <svg class="cart-svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="cart-text">Cart</span>
+                <span class="cart-badge-floating" 
+                      th:if="${cartCount != null && cartCount > 0}" 
+                      th:text="${cartCount}">3</span>
+              </a>
+            </li>
+
+            <li sec:authorize="isAnonymous()">
+                <a th:href="@{/login}" class="login-btn">Login</a>
+            </li>
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/customer/account}" class="profile-link">👤 Profile</a>
+            </li>
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/logout}" class="logout-btn">Logout</a>
+            </li>
+        </ul>
+        
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+</th:block>
+
+<script>
+function toggleMenu() {
+    document.querySelector('.nav-links').classList.toggle('active');
+}
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNavbar');
+    if (window.scrollY > 20) {
+        nav.classList.add('scrolled');
+    } else {
+        nav.classList.remove('scrolled');
+    }
+});
+</script>
+</body>
+</html>
